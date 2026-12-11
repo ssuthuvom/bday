@@ -209,19 +209,19 @@ export const birthdayContent: BirthdayContent = {
       stamp: "star",
     },
     {
-      id: "claire",
-      friendName: "Claire Whitmore",
-      signature: "Claire",
-      greeting: "My dearest Sound,",
-      paragraphs: [
-        "There is a version of every friendship where people drift, and then there is us — and you, holding the thread. You are the one who notices a quiet week and turns it into a porch, a playlist and two chairs angled toward the sea. I don't know how you do it, but I know every summer since you've been in it has felt like mine again.",
-        "This year, let us do the noticing for you. Let us be the ones who arrive with coffee, who stay for the sunset, who say your name like it makes the day better. It does.",
-        "All my love, always — I mean it more every year.",
+      // Letter 5 — REAL letter from Ruby, exactly as sent.
+      id: "ruby",
+      friendName: "Ruby",
+      signature: "Ruby",
+      greeting: "Dear Sound,",
+      signOff: "With Love,",
+      paragraphs: [],
+      bullets: [
+        "I hate you when you said you not eat chicken.",
+        "I hate you when you order every food and en thalai la vachu katuna",
+        "I hate you when you preserve the butterfly which was given by me.",
       ],
-      things: [
-        "I hate that you make a playlist for every single drive, even the ten-minute one. Now ten quiet minutes in a car feel oddly unfinished unless your songs are arguing happily with the radio.",
-        "I hate that you always save me the seat by the window. You know I go carsick in the middle, and somehow the best view always arrives with you already patting the chair beside you.",
-      ],
+      things: [],
       paper: "sand",
       stamp: "shell",
     },
@@ -272,6 +272,7 @@ export const birthdayContent: BirthdayContent = {
       things: [
         "I hate that you sing every song slightly wrong and completely on purpose. The car is a better, sillier place for it — I now sing the wrong words with confidence, which feels like a life skill you gifted me.",
         "I hate that you remember the exact date of every tiny adventure. My camera roll is complete chaos, but your memory keeps our whole friendship beautifully organised.",
+        "I hate that you always text me the sunset before you watch it yourself. Like the sky is incomplete until I've seen it too — and somehow, annoyingly, you're always right.",
       ],
       paper: "sage",
       stamp: "star",
@@ -289,6 +290,7 @@ export const birthdayContent: BirthdayContent = {
       things: [
         "I hate that you turn completely ordinary days into the ones we remember. I have run out of normal Tuesdays since you arrived, and I would not trade a single one of them back.",
         "I hate that you make leaving feel like a promise instead of a goodbye. Every doorstep hug comes with your next plan already made, which is why distance never quite wins against you.",
+        "I hate that you keep every ticket stub, dried flower and terrible doodle we ever made. Your drawer is basically our friendship's museum, and I never want it curated down.",
       ],
       paper: "sky",
       stamp: "bloom",
