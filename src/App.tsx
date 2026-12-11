@@ -1,18 +1,22 @@
 import { useMemo, useState } from "react";
+import beachPhoto from "./assets/beach-sunset.jpeg";
+import cinemaPhoto from "./assets/cinema-matching.jpeg";
+import damPhoto from "./assets/dam-selfie.jpeg";
+import playgroundPhoto from "./assets/playground.jpeg";
+import soloPhoto from "./assets/sound-solo.jpeg";
 import Envelope from "./components/Envelope";
 import LetterDialog from "./components/LetterDialog";
 import Polaroid from "./components/Polaroid";
-import SceneArt from "./components/SceneArt";
 import WishReveal from "./components/WishReveal";
 import { birthdayContent } from "./content/birthday-content";
 import { useReadProgress } from "./hooks/useReadProgress";
 import { findContentProblems, isWishUnlocked, numberThings } from "./lib/letters";
 
+/** Extra real photos for the snapshot strip below the hero (the hero itself
+ *  uses the solo portrait on top, plus the beach-sunset and cinema shots). */
 const SNAPSHOTS = [
-  { kind: "bikes" as const, caption: "the long way home", tilt: "tilt-l", label: "Illustration of two pastel bicycles leaning on a boardwalk fence at golden hour" },
-  { kind: "shore" as const, caption: "low tide, high spirits", tilt: "tilt-r", label: "Illustration of waves washing over sand with shells at golden hour" },
-  { kind: "pier" as const, caption: "one more sunset", tilt: "tilt-r2", label: "Illustration of a wooden pier with string lights at sunset" },
-  { kind: "bonfire" as const, caption: "make a wish", tilt: "tilt-l2", label: "Illustration of a beach bonfire beside a birthday cake with lit candles at dusk" },
+  { src: damPhoto, caption: "hill views & big smiles", tilt: "tilt-l", alt: "Group selfie on a walkway with green hills behind them, everyone smiling at the camera" },
+  { src: playgroundPhoto, caption: "us, being us", tilt: "tilt-r", alt: "Group selfie in a park playground with climbing frames behind them" },
 ];
 
 function scrollToId(id: string, focusId?: string) {
@@ -69,7 +73,7 @@ export default function App() {
       <section className="hero" aria-labelledby="cover-title">
         <span aria-hidden="true" className="hero-sun" />
         <div className="hero-copy">
-          <p className="kicker">A birthday, in nine envelopes · ten things</p>
+          <p className="kicker">A birthday, in eight envelopes · ten things</p>
           <h1 id="cover-title" className="cover-title">
             The Summer
             <span className="cover-title-line cover-title-indent">of You</span>
@@ -91,17 +95,43 @@ export default function App() {
             Open the box of letters <span aria-hidden="true" className="cta-arrow">↓</span>
           </a>
           <p className="hero-note" aria-hidden="true">
-            nine letters · ten things we “hate” · one wish
+            eight letters · ten things we “hate” · one wish
           </p>
         </div>
 
         <div className="hero-photo-wrap">
-          <Polaroid caption="golden hour, saved for you" tiltClass="tilt-r">
-            <SceneArt
-              kind="porch"
-              label="Illustration of a weathered beach-house porch with wicker chairs overlooking dune grass and the sea at golden hour"
+          {/* Her individual portrait sits on top, largest and in front;
+              the two best group shots overlap underneath it. */}
+          <Polaroid
+            caption="the birthday girl ♡"
+            tiltClass="tilt-l2"
+            className="hero-polaroid-main"
+          >
+            <img
+              className="hero-photo hero-photo-main"
+              src={soloPhoto}
+              alt="Sound smiling over her shoulder in a pink outfit, standing in front of green leaves"
+              loading="eager"
             />
           </Polaroid>
+          <div className="hero-photo-row">
+            <Polaroid caption="golden hour, with us" tiltClass="tilt-l" className="hero-polaroid-secondary">
+              <img
+                className="hero-photo hero-photo-beach"
+                src={beachPhoto}
+                alt="Friends taking a selfie together on a rocky shore at sunset, pink-orange sky over the sea"
+                loading="lazy"
+              />
+            </Polaroid>
+            <Polaroid caption="matching edition ♡" tiltClass="tilt-r" className="hero-polaroid-secondary">
+              <img
+                className="hero-photo hero-photo-cinema"
+                src={cinemaPhoto}
+                alt="Friends in matching white t-shirts smiling and flashing peace signs indoors"
+                loading="lazy"
+              />
+            </Polaroid>
+          </div>
           <p aria-hidden="true" className="hero-photo-note">
             (go on, open slowly)
           </p>
@@ -114,7 +144,7 @@ export default function App() {
           {SNAPSHOTS.map((snapshot) => (
             <li key={snapshot.caption}>
               <Polaroid caption={snapshot.caption} tiltClass={snapshot.tilt}>
-                <SceneArt kind={snapshot.kind} label={snapshot.label} />
+                <img className="hero-photo snapshot-photo" src={snapshot.src} alt={snapshot.alt} loading="lazy" />
               </Polaroid>
             </li>
           ))}
@@ -127,11 +157,11 @@ export default function App() {
           <div className="box-heading-copy">
             <p className="kicker">The box · delivered to the porch</p>
             <h2 id="letters-heading" tabIndex={-1} className="box-title">
-              Nine envelopes, one from each of us
+              Eight envelopes, one from each of us
             </h2>
             <p className="box-intro">
               Open them in any order — the last one matters less than the fact that you opened
-              them all. Hidden inside: nine notes and the ten things we&apos;d never
+              them all. Hidden inside: eight notes and the ten things we&apos;d never
               actually change about you.
             </p>
           </div>
@@ -189,7 +219,7 @@ export default function App() {
       </section>
 
       {/* ---------- 4 · THE BIRTHDAY REVEAL ---------- */}
-      <WishReveal content={content} things={things} readCount={readCount} unlocked={unlocked} />
+      <WishReveal content={content} readCount={readCount} unlocked={unlocked} />
 
       <footer className="page-footer">
         <p className="footer-hand">sealed with sand, salt and love</p>

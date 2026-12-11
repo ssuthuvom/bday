@@ -1,6 +1,6 @@
 import type { BirthdayContent, BirthdayLetter } from "../content/birthday-content";
 
-export const EXPECTED_LETTER_COUNT = 9;
+export const EXPECTED_LETTER_COUNT = 8;
 export const EXPECTED_THING_COUNT = 10;
 
 export interface NumberedThing {

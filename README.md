@@ -1,15 +1,17 @@
 # The Summer of You Turned Pretty
 
 A mobile-first birthday surprise: a cream-paper scrapbook cover, a weathered
-porch box with **nine sealed envelopes** (one per friend, openable in any
+porch box with **eight sealed envelopes** (one per friend, openable in any
 order), original “complaint-that-turns-into-a-compliment” entries numbered
-**1–10** across the letters, and a final birthday card — signed by everyone —
-that unlocks once all nine distinct letters have been opened. Progress is
+**1–10** across the letters, and a final birthday card — signed by everyone,
+with a virtual beach-sunrise cake-cutting (candles, confetti and a Happy
+Birthday tune) — that unlocks once all eight distinct letters have been opened. Progress is
 saved in `localStorage`, so it survives a refresh; **“Seal the letters
 again”** in the footer resets it.
 
-All imagery is original (inline SVG scenes styled as sun-faded Polaroids):
-no film dialogue, lyrics, posters or cast photos.
+Imagery: real photos in `src/assets/` shown as taped Polaroids in the hero
+(her solo portrait on top, plus the beach-sunset and matching-tees group
+shots), with the remaining group photos in the snapshots strip below.
 
 ## Run it locally
 
@@ -37,13 +39,13 @@ big comment at the top of that file):
 |---|---|
 | `recipientName` | Her name — one line. |
 | `heroInvitation` / `heroIntro` | The cover invitation and intro paragraph. |
-| `letters[]` (exactly 9) | For each friend: `friendName`, `signature`, `greeting`, `paragraphs` (one string per paragraph — breaks are preserved verbatim), and `things`. |
+| `letters[]` (exactly 8) | For each friend: `friendName`, `signature`, `greeting`, `paragraphs` (one string per paragraph — breaks are preserved verbatim), and `things`. |
 | `things` (10 in total across all letters) | Each friend’s complaint-that-turns-sincere entries. They are numbered 1–10 automatically; one friend can carry two entries. |
 | `finalWish` | The unlocked birthday card: heading, paragraphs and sign-off. |
 | `id` | A unique slug per friend (no spaces). Keep it stable — saved progress is keyed by it. |
 | `paper` / `stamp` | Optional envelope colour/stamp decoration. |
 
-The app shows a friendly banner if the counts drift from nine letters /
+The app shows a friendly banner if the counts drift from eight letters /
 ten things, so mistakes are easy to spot while editing.
 
 ## Notes

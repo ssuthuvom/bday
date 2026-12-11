@@ -8,7 +8,7 @@
  *  HOW TO PERSONALISE
  *  ------------------
  *  1. `recipientName` — her name (shown on the cover and in the letters).
- *  2. `letters` — exactly NINE entries, one per friend / envelope.
+ *  2. `letters` — exactly EIGHT entries, one per friend / envelope.
  *     For each friend replace:
  *       - `friendName`  : her full name, written however you like.
  *       - `signature`   : how she signs inside the letter (handwriting).
@@ -30,11 +30,11 @@
  *                         Keep it stable — saved progress is keyed by it.
  *       - `paper`/`stamp`: optional look of her envelope. Leave as-is
  *                         unless you want a different colour / stamp.
- *  3. `finalWish` — the birthday card unlocked after all nine letters.
+ *  3. `finalWish` — the birthday card unlocked after all eight letters.
  *
  *  THE TEN THINGS
  *  --------------
- *  Across the nine letters there must be exactly TEN entries in the
+ *  Across the eight letters there must be exactly TEN entries in the
  *  `things` arrays in total (one friend below has two, the rest one).
  *  They are numbered 1–10 automatically, in letter order, on the page —
  *  you never type the numbers yourself. Each entry is one short,
@@ -44,7 +44,7 @@
  *     every time I forget to text."
  *
  *  Everything below is original SAMPLE text, ready to be replaced
- *  with the real notes from her nine friends.
+ *  with the real notes from her eight friends.
  * ============================================================
  */
 
@@ -91,9 +91,9 @@ export interface BirthdayContent {
   heroInvitation: string;
   /** Short paragraph under the cover title. */
   heroIntro: string;
-  /** The nine letters. Order here is the order of Previous / Next. */
+  /** The eight letters. Order here is the order of Previous / Next. */
   letters: BirthdayLetter[];
-  /** The card unlocked once all nine distinct letters have been opened. */
+  /** The card unlocked once all eight distinct letters have been opened. */
   finalWish: {
     heading: string;
     paragraphs: string[];
@@ -110,12 +110,12 @@ export const birthdayContent: BirthdayContent = {
   heroInvitation: "We left something for you on the porch.",
 
   heroIntro:
-    "Nine envelopes, left in the sun on the porch rail. Open them in any order — read every one, and something else opens too.",
+    "Eight envelopes, left in the sun on the porch rail. Open them in any order — read every one, and something else opens too.",
 
   // ---------------------------------------------------------------
-  // THE NINE LETTERS
+  // THE EIGHT LETTERS
   // Replace each friend's name, greeting, paragraphs and things
-  // with the real note she sends you. Keep exactly nine letters
+  // with the real note she sends you. Keep exactly eight letters
   // and exactly ten `things` entries in total.
   // ---------------------------------------------------------------
   letters: [
@@ -248,24 +248,27 @@ export const birthdayContent: BirthdayContent = {
       stamp: "wave",
     },
     {
-      id: "tess",
-      friendName: "Tess Mallory",
-      signature: "Tess",
-      greeting: "Hey you,",
-      paragraphs: [
-        "I wrote three drafts of this and threw them all away because everything true sounded too neat for you. So here is the messy version: you showed up in my life like good weather after a long grey stretch, and you have been insisting, ever since, that the sun is my natural state.",
-        "Maybe it is. Maybe a person becomes sunny by standing next to you long enough. If so, I intend to stand there for decades, complaining happily the entire time.",
-        "To the next summer, and the next. I'll bring the chairs if you bring the sky.",
+      // Letter 7 — REAL letter from Kirupa, exactly as sent.
+      id: "kirupa",
+      friendName: "Kirupa",
+      signature: "Kirupa",
+      greeting: "Dear Sound,",
+      signOff: "With Love,",
+      paragraphs: [],
+      bullets: [
+        "I hate how you went from being a stranger to becoming my favourite headache.",
+        "I hate how we've had a million fights but still haven't managed to get rid of each other.",
+        "I hate how you know exactly how to annoy me and still get away with it.",
+        "I hate how college gave me so many memories, but most of them involve you.",
+        "I hate how you're stuck with me from first year and there's no escaping now, my piggy! ❤️",
       ],
-      things: [
-        "I hate that your bag contains a full emergency snack supply at all times. Half my favourite picnic-shaped accidents started with you producing a biscuit from nowhere like a magician with excellent priorities.",
-        "I hate that you always know when I'm pretending to be fine. You arrive with snacks, sit on the floor, and somehow make even a quiet evening feel cared for.",
-        "I hate that you defend my embarrassing stories like they're achievements. You'll retell my worst moments with so much pride that by the end, I'm applauding myself.",
-      ],
+      things: [],
       paper: "cream",
       stamp: "sun",
     },
     {
+      // Letter 8 — SAMPLE placeholder. Carries all 10 placeholder `things`
+      // until the real 8th letter replaces it.
       id: "wren",
       friendName: "Wren Calloway",
       signature: "Wren",
@@ -279,42 +282,28 @@ export const birthdayContent: BirthdayContent = {
         "I hate that you sing every song slightly wrong and completely on purpose. The car is a better, sillier place for it — I now sing the wrong words with confidence, which feels like a life skill you gifted me.",
         "I hate that you remember the exact date of every tiny adventure. My camera roll is complete chaos, but your memory keeps our whole friendship beautifully organised.",
         "I hate that you always text me the sunset before you watch it yourself. Like the sky is incomplete until I've seen it too — and somehow, annoyingly, you're always right.",
-      ],
-      paper: "sage",
-      stamp: "star",
-    },
-    {
-      id: "bea",
-      friendName: "Bea Fontaine",
-      signature: "Bea",
-      greeting: "Sound, my love,",
-      paragraphs: [
-        "Last one, so I'll say the big thing plainly: you are the summer I keep going back to. Not a season — a person. The version of every year when the light is gold, the porch is crowded, and somebody I love is laughing with sand still on her feet.",
-        "Whatever this next year holds, hold your head up in it the way you hold up everyone else's. You are allowed to be the one who is celebrated, carried and sung to badly. We have been rehearsing all year.",
-        "Happy birthday. Everything good is already on its way to you — we checked the tide tables.",
-      ],
-      things: [
+        "I hate that you always laugh before the punchline, so half the time I'm laughing at you laughing — and somehow that version is funnier.",
+        "I hate that you make saying sorry feel unnecessary. You forgive me before I've even finished apologising, which is unfairly kind and slightly annoying.",
         "I hate that you turn completely ordinary days into the ones we remember. I have run out of normal Tuesdays since you arrived, and I would not trade a single one of them back.",
         "I hate that you make leaving feel like a promise instead of a goodbye. Every doorstep hug comes with your next plan already made, which is why distance never quite wins against you.",
         "I hate that you keep every ticket stub, dried flower and terrible doodle we ever made. Your drawer is basically our friendship's museum, and I never want it curated down.",
         "I hate that you always know the right words when I have none. You sit with the silence first, then somehow say the one sentence that makes everything bearable.",
+        "I hate that you turn every goodbye into a mini-planned reunion. I leave already knowing when I'll see you next, and I secretly love never having to properly miss you.",
       ],
-      paper: "sky",
-      stamp: "bloom",
+      paper: "sage",
+      stamp: "star",
     },
   ],
 
   // ---------------------------------------------------------------
-  // THE FINAL BIRTHDAY CARD — unlocked after all nine letters.
+  // THE FINAL BIRTHDAY CARD — unlocked after all eight letters.
   // Replace `paragraphs` with everyone's joint birthday wish.
   // ---------------------------------------------------------------
   finalWish: {
     heading: "Happy Birthday",
     paragraphs: [
-      "Nine envelopes, ten complaints, and not one of them true for longer than a sentence. That is the whole point we kept trying to make all summer: the things we tease you about are the very things we would miss most loudly if they ever went quiet.",
-      "So here is our wish, signed by all nine of us: may this year love you the way you love a good beach day — completely, without checking the forecast, and with sand in places sand has no right to be. May you be surrounded, celebrated, sung to (slightly wrong), and reminded on the dullest Tuesday that we are all still on your porch.",
-      "You turned this summer pretty. Now let us turn yours the same way, all year long.",
+      "May you always have a reason to laugh till your stomach hurts and the courage to go after whatever makes you happy. On the days you need a little backup, you’ve got a whole crowd of friends ready to cheer you on, bring snacks, and offer wildly conflicting advice. We love you. Now claim the biggest slice before this crowd starts singing. 💛",
     ],
-    signOff: "Signed with sand, salt and love — all nine of us",
+    signOff: "Signed with sand, salt and love — all eight of us",
   },
 };
