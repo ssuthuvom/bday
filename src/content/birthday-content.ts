@@ -220,6 +220,8 @@ export const birthdayContent: BirthdayContent = {
         "I hate you when you said you not eat chicken.",
         "I hate you when you order every food and en thalai la vachu katuna",
         "I hate you when you preserve the butterfly which was given by me.",
+        "I hate you when you go to eat food without me and send a foodphoto🤧😤.",
+        "I hate you when you ask which dress suits you",
       ],
       things: [],
       paper: "sand",
