@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import beachPhoto from "./assets/beach-sunset.jpeg";
+import cafePhoto from "./assets/cafe.jpeg";
 import cinemaPhoto from "./assets/cinema-matching.jpeg";
 import damPhoto from "./assets/dam-selfie.jpeg";
 import playgroundPhoto from "./assets/playground.jpeg";
+import butterflyPhoto from "./assets/solo.jpeg";
 import soloPhoto from "./assets/sound-solo.jpeg";
 import Envelope from "./components/Envelope";
 import LetterDialog from "./components/LetterDialog";
@@ -13,7 +15,8 @@ import { useReadProgress } from "./hooks/useReadProgress";
 import { findContentProblems, isWishUnlocked, numberThings } from "./lib/letters";
 
 /** Extra real photos for the snapshot strip below the hero (the hero itself
- *  uses the solo portrait on top, plus the beach-sunset and cinema shots). */
+ *  uses the solo portrait on top, plus the beach, cinema, butterfly-mural
+ *  solo and cafe group shots underneath). */
 const SNAPSHOTS = [
   { src: damPhoto, caption: "hill views & big smiles", tilt: "tilt-l", alt: "Group selfie on a walkway with green hills behind them, everyone smiling at the camera" },
   { src: playgroundPhoto, caption: "us, being us", tilt: "tilt-r", alt: "Group selfie in a park playground with climbing frames behind them" },
@@ -128,6 +131,24 @@ export default function App() {
                 className="hero-photo hero-photo-cinema"
                 src={cinemaPhoto}
                 alt="Friends in matching white t-shirts smiling and flashing peace signs indoors"
+                loading="lazy"
+              />
+            </Polaroid>
+          </div>
+          <div className="hero-photo-row hero-photo-row-2">
+            <Polaroid caption="wings out, always ♡" tiltClass="tilt-r" className="hero-polaroid-secondary">
+              <img
+                className="hero-photo hero-photo-butterfly"
+                src={butterflyPhoto}
+                alt="Sound standing smiling in front of a colourful butterfly-wing mural"
+                loading="lazy"
+              />
+            </Polaroid>
+            <Polaroid caption="good chats, better snacks" tiltClass="tilt-l" className="hero-polaroid-secondary">
+              <img
+                className="hero-photo hero-photo-cafe"
+                src={cafePhoto}
+                alt="Friends sitting around a cafe table outdoors, smiling at the camera, one holding a red rose"
                 loading="lazy"
               />
             </Polaroid>

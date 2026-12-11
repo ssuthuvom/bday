@@ -207,6 +207,9 @@ body {
   gap: 1rem;
   margin-top: -3.25rem;
 }
+.hero-photo-row-2 {
+  margin-top: -2.75rem;
+}
 .hero-polaroid-secondary {
   min-width: 0;
 }
@@ -224,6 +227,12 @@ body {
 }
 .hero-photo-cinema {
   object-position: center 32%;
+}
+.hero-photo-butterfly {
+  object-position: center 24%;
+}
+.hero-photo-cafe {
+  object-position: center 30%;
 }
 .snapshot-photo {
   object-position: center 30%;
