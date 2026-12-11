@@ -299,8 +299,8 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4rem 0.7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.2rem 1.1rem;
 }
 .snapshots-grid .tape { width: 4.4rem; height: 1.35rem; top: -0.6rem; }
 /* Snapshot photos are landscape (4:3), so their frames are too — every
@@ -1423,14 +1423,6 @@ body {
     bottom: 1.8rem;
     font-size: 0.54rem;
   }
-  .snapshots .polaroid-caption {
-    font-size: 1.05rem;
-    padding-top: 0.35rem;
-  }
-  .snapshots-grid .tape {
-    width: 3rem;
-    height: 1.05rem;
-  }
 }
 
 /* ---------- larger screens ---------- */
@@ -1453,6 +1445,10 @@ body {
   .envelope-grid {
     gap: 1.5rem;
   }
+  .snapshots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem 1.2rem;
+  }
   .crate {
     padding: 1.8rem;
   }
@@ -1467,11 +1463,8 @@ body {
     max-width: 30rem;
   }
   .snapshots-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.4rem;
-  }
-  .snapshots .polaroid-caption {
-    font-size: 1.2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
   }
   .envelope-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

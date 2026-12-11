@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import beachPhoto from "./assets/beach-sunset.jpeg";
 import cafePhoto from "./assets/cafe.jpeg";
+import chaiPhoto from "./assets/Chai sutta bar.jpeg";
 import cinemaPhoto from "./assets/cinema-matching.jpeg";
 import damPhoto from "./assets/dam-selfie.jpeg";
 import playgroundPhoto from "./assets/playground.jpeg";
@@ -23,6 +24,7 @@ const SNAPSHOTS = [
   { src: cafePhoto, caption: "good chats, better snacks", tilt: "tilt-l2", alt: "Friends sitting around a cafe table outdoors, smiling at the camera, one holding a red rose" },
   { src: beachPhoto, caption: "golden hour, with us", tilt: "tilt-r", alt: "Friends taking a selfie together on a rocky shore at sunset, pink-orange sky over the sea" },
   { src: cinemaPhoto, caption: "matching edition ♡", tilt: "tilt-l", alt: "Friends in matching white t-shirts smiling and flashing peace signs indoors" },
+  { src: chaiPhoto, caption: "chai o'clock with us ♡", tilt: "tilt-r", alt: "Group selfie outside a chai cafe with string lights overhead, everyone smiling at the camera" },
 ];
 
 function scrollToId(id: string, focusId?: string) {
@@ -79,7 +81,7 @@ export default function App() {
       <section className="hero" aria-labelledby="cover-title">
         <span aria-hidden="true" className="hero-sun" />
         <div className="hero-copy">
-          <p className="kicker">A birthday, in eight envelopes · ten things</p>
+          <p className="kicker">A birthday, in eight envelopes · fifty little hates</p>
           <h1 id="cover-title" className="cover-title">
             The Summer
             <span className="cover-title-line cover-title-indent">of You</span>
@@ -101,7 +103,7 @@ export default function App() {
             Open the box of letters <span aria-hidden="true" className="cta-arrow">↓</span>
           </a>
           <p className="hero-note" aria-hidden="true">
-            eight letters · ten things we “hate” · one wish
+            eight letters · fifty little hates · one wish
           </p>
         </div>
 
@@ -158,7 +160,7 @@ export default function App() {
             </h2>
             <p className="box-intro">
               Open them in any order — the last one matters less than the fact that you opened
-              them all. Hidden inside: eight notes and the ten things we&apos;d never
+              them all. Hidden inside: eight notes and the fifty little hates we&apos;d never
               actually change about you.
             </p>
           </div>

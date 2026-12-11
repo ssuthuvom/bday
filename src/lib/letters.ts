@@ -1,7 +1,7 @@
 import type { BirthdayContent, BirthdayLetter } from "../content/birthday-content";
 
 export const EXPECTED_LETTER_COUNT = 8;
-export const EXPECTED_THING_COUNT = 10;
+export const EXPECTED_THING_COUNT = 0;
 
 export interface NumberedThing {
   /** 1-based number across the whole box, in letter order. */
@@ -12,7 +12,7 @@ export interface NumberedThing {
   text: string;
 }
 
-/** Flatten every letter's `things` into one numbered list, 1–10. */
+/** Flatten every letter's `things` into one numbered list (retired: normally empty). */
 export function numberThings(letters: BirthdayLetter[]): NumberedThing[] {
   const numbered: NumberedThing[] = [];
   for (const letter of letters) {

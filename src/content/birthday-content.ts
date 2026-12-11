@@ -24,27 +24,21 @@
  *       - `bullets`     : optional bullet-point lines of her note (shown
  *                         verbatim as bullets, unnumbered) — use this
  *                         when she sends her letter in bullet format.
- *       - `things`      : her "complaint that turns into a compliment"
- *                         entries (see THE TEN THINGS below).
+ *       - `things`      : legacy optional entries — leave empty; the
+ *                         letters' `bullets` carry the complaints now.
  *       - `id`          : a unique short slug with no spaces ("joshna").
  *                         Keep it stable — saved progress is keyed by it.
  *       - `paper`/`stamp`: optional look of her envelope. Leave as-is
  *                         unless you want a different colour / stamp.
  *  3. `finalWish` — the birthday card unlocked after all eight letters.
  *
- *  THE TEN THINGS
- *  --------------
- *  Across the eight letters there must be exactly TEN entries in the
- *  `things` arrays in total (one friend below has two, the rest one).
- *  They are numbered 1–10 automatically, in letter order, on the page —
- *  you never type the numbers yourself. Each entry is one short,
- *  playful complaint that turns into a sincere reason she is loved,
- *  for example:
- *    "I hate that you ask if I got home safe. Now I hear your voice
- *     every time I forget to text."
+ *  THE "I HATE..." LINES
+ *  ---------------------
+ *  Each real letter's complaints live in its `bullets` array, shown
+ *  verbatim as written. The separate `things` arrays stay empty — the
+ *  old numbered "ten things" list has been retired.
  *
- *  Everything below is original SAMPLE text, ready to be replaced
- *  with the real notes from her eight friends.
+ *  All eight letters below are real notes from her eight friends.
  * ============================================================
  */
 
@@ -74,8 +68,8 @@ export interface BirthdayLetter {
    */
   bullets?: string[];
   /**
-   * Her complaint-into-compliment entries. Together, all letters must
-   * contain exactly 10. Numbered automatically 1–10 in letter order.
+   * Legacy optional entries, kept empty: the letters' bullets carry the
+   * complaints now. Together, all letters must contain exactly 0.
    */
   things: string[];
   /** Envelope paper colour. Optional decoration only. */
@@ -116,7 +110,7 @@ export const birthdayContent: BirthdayContent = {
   // THE EIGHT LETTERS
   // Replace each friend's name, greeting, paragraphs and things
   // with the real note she sends you. Keep exactly eight letters
-  // and exactly ten `things` entries in total.
+  // and no `things` entries (the bullets carry the complaints).
   // ---------------------------------------------------------------
   letters: [
     {
@@ -267,29 +261,20 @@ export const birthdayContent: BirthdayContent = {
       stamp: "sun",
     },
     {
-      // Letter 8 — SAMPLE placeholder. Carries all 10 placeholder `things`
-      // until the real 8th letter replaces it.
-      id: "wren",
-      friendName: "Wren Calloway",
-      signature: "Wren",
-      greeting: "Dear Sound —",
-      paragraphs: [
-        "Other people collect souvenirs. You collect whole summers and hand pieces of them back to everyone, wrapped in stories, until we realise we are carrying your light around in our pockets. I still have the ticket stub from that afternoon you swore would be 'fine, probably' and turned into the day we talk about most.",
-        "I hope this year is generous with you. I hope it brings you long-lit evenings, water warm enough to swim in at dusk, and friends who know to bring the good chairs for you the way you always bring them for us.",
-        "You turned our summers pretty long before this letter. Happy birthday.",
+      // Letter 8 — REAL letter from Ashmii, exactly as sent.
+      id: "ashmii",
+      friendName: "Ashmii",
+      signature: "Ashmii",
+      greeting: "Dear Sound,",
+      signOff: "With Love,",
+      paragraphs: [],
+      bullets: [
+        "I hate how you never let me feel like I'm alone",
+        "I hate that no one has ever surprised me the way u did",
+        "I hate that I know you'll never forget me...even when life gives u a many reasons too...",
+        "I hate that matter how much we fight,you're always the one who initiates a conversation with me...",
       ],
-      things: [
-        "I hate that you sing every song slightly wrong and completely on purpose. The car is a better, sillier place for it — I now sing the wrong words with confidence, which feels like a life skill you gifted me.",
-        "I hate that you remember the exact date of every tiny adventure. My camera roll is complete chaos, but your memory keeps our whole friendship beautifully organised.",
-        "I hate that you always text me the sunset before you watch it yourself. Like the sky is incomplete until I've seen it too — and somehow, annoyingly, you're always right.",
-        "I hate that you always laugh before the punchline, so half the time I'm laughing at you laughing — and somehow that version is funnier.",
-        "I hate that you make saying sorry feel unnecessary. You forgive me before I've even finished apologising, which is unfairly kind and slightly annoying.",
-        "I hate that you turn completely ordinary days into the ones we remember. I have run out of normal Tuesdays since you arrived, and I would not trade a single one of them back.",
-        "I hate that you make leaving feel like a promise instead of a goodbye. Every doorstep hug comes with your next plan already made, which is why distance never quite wins against you.",
-        "I hate that you keep every ticket stub, dried flower and terrible doodle we ever made. Your drawer is basically our friendship's museum, and I never want it curated down.",
-        "I hate that you always know the right words when I have none. You sit with the silence first, then somehow say the one sentence that makes everything bearable.",
-        "I hate that you turn every goodbye into a mini-planned reunion. I leave already knowing when I'll see you next, and I secretly love never having to properly miss you.",
-      ],
+      things: [],
       paper: "sage",
       stamp: "star",
     },
