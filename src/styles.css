@@ -191,7 +191,7 @@ body {
   width: min(100%, 30rem);
   margin: 0 auto;
 }
-/* Real-photo Polaroid collage: her portrait on top, group shots underneath. */
+/* Real-photo Polaroid collage: her two solo portraits, pink on top. */
 .hero-polaroid-main {
   position: relative;
   z-index: 3;
@@ -199,19 +199,12 @@ body {
   margin: 0 auto;
   box-shadow: var(--shadow-lift);
 }
-.hero-photo-row {
+.hero-photo-wrap .hero-polaroid-butterfly-only {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: -3.25rem;
-}
-.hero-photo-row-2 {
-  margin-top: -2.75rem;
-}
-.hero-polaroid-secondary {
-  min-width: 0;
+  width: 68%;
+  margin: -3rem 3% 0 auto;
+  box-shadow: var(--shadow-soft);
 }
 .hero-photo {
   display: block;
@@ -222,17 +215,8 @@ body {
 .hero-photo-main {
   object-position: center 18%;
 }
-.hero-photo-beach {
-  object-position: center 68%;
-}
-.hero-photo-cinema {
-  object-position: center 32%;
-}
 .hero-photo-butterfly {
   object-position: center 24%;
-}
-.hero-photo-cafe {
-  object-position: center 30%;
 }
 .snapshot-photo {
   object-position: center 30%;
@@ -306,7 +290,7 @@ body {
 
 /* ---------- snapshots strip ---------- */
 .snapshots {
-  max-width: 52rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 1.2rem 1.25rem 0.5rem;
 }
@@ -315,10 +299,15 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.2rem 1.1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem 0.7rem;
 }
 .snapshots-grid .tape { width: 4.4rem; height: 1.35rem; top: -0.6rem; }
+/* Snapshot photos are landscape (4:3), so their frames are too — every
+   face fits instead of being cropped by a square frame. */
+.snapshots .polaroid-art {
+  aspect-ratio: 4 / 3;
+}
 
 /* ---------- the box ---------- */
 .box-section {
@@ -1434,6 +1423,14 @@ body {
     bottom: 1.8rem;
     font-size: 0.54rem;
   }
+  .snapshots .polaroid-caption {
+    font-size: 1.05rem;
+    padding-top: 0.35rem;
+  }
+  .snapshots-grid .tape {
+    width: 3rem;
+    height: 1.05rem;
+  }
 }
 
 /* ---------- larger screens ---------- */
@@ -1470,8 +1467,11 @@ body {
     max-width: 30rem;
   }
   .snapshots-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+  .snapshots .polaroid-caption {
+    font-size: 1.2rem;
   }
   .envelope-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

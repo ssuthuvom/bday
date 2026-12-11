@@ -14,12 +14,15 @@ import { birthdayContent } from "./content/birthday-content";
 import { useReadProgress } from "./hooks/useReadProgress";
 import { findContentProblems, isWishUnlocked, numberThings } from "./lib/letters";
 
-/** Extra real photos for the snapshot strip below the hero (the hero itself
- *  uses the solo portrait on top, plus the beach, cinema, butterfly-mural
- *  solo and cafe group shots underneath). */
+/** All group photos live in the snapshot strip below the hero, in 4:3
+ *  frames so no faces are cropped. The hero itself is solos only: her pink
+ *  portrait on top, with the butterfly-mural solo overlapping underneath. */
 const SNAPSHOTS = [
   { src: damPhoto, caption: "hill views & big smiles", tilt: "tilt-l", alt: "Group selfie on a walkway with green hills behind them, everyone smiling at the camera" },
-  { src: playgroundPhoto, caption: "us, being us", tilt: "tilt-r", alt: "Group selfie in a park playground with climbing frames behind them" },
+  { src: playgroundPhoto, caption: "us, being us", tilt: "tilt-r2", alt: "Group selfie in a park playground with climbing frames behind them" },
+  { src: cafePhoto, caption: "good chats, better snacks", tilt: "tilt-l2", alt: "Friends sitting around a cafe table outdoors, smiling at the camera, one holding a red rose" },
+  { src: beachPhoto, caption: "golden hour, with us", tilt: "tilt-r", alt: "Friends taking a selfie together on a rocky shore at sunset, pink-orange sky over the sea" },
+  { src: cinemaPhoto, caption: "matching edition ♡", tilt: "tilt-l", alt: "Friends in matching white t-shirts smiling and flashing peace signs indoors" },
 ];
 
 function scrollToId(id: string, focusId?: string) {
@@ -103,8 +106,9 @@ export default function App() {
         </div>
 
         <div className="hero-photo-wrap">
-          {/* Her individual portrait sits on top, largest and in front;
-              the two best group shots overlap underneath it. */}
+          {/* Solos only in the hero: her individual portrait on top, largest
+              and in front, with the butterfly-mural solo overlapping below.
+              All group photos live in the snapshot strip underneath. */}
           <Polaroid
             caption="the birthday girl ♡"
             tiltClass="tilt-l2"
@@ -117,42 +121,14 @@ export default function App() {
               loading="eager"
             />
           </Polaroid>
-          <div className="hero-photo-row">
-            <Polaroid caption="golden hour, with us" tiltClass="tilt-l" className="hero-polaroid-secondary">
-              <img
-                className="hero-photo hero-photo-beach"
-                src={beachPhoto}
-                alt="Friends taking a selfie together on a rocky shore at sunset, pink-orange sky over the sea"
-                loading="lazy"
-              />
-            </Polaroid>
-            <Polaroid caption="matching edition ♡" tiltClass="tilt-r" className="hero-polaroid-secondary">
-              <img
-                className="hero-photo hero-photo-cinema"
-                src={cinemaPhoto}
-                alt="Friends in matching white t-shirts smiling and flashing peace signs indoors"
-                loading="lazy"
-              />
-            </Polaroid>
-          </div>
-          <div className="hero-photo-row hero-photo-row-2">
-            <Polaroid caption="wings out, always ♡" tiltClass="tilt-r" className="hero-polaroid-secondary">
-              <img
-                className="hero-photo hero-photo-butterfly"
-                src={butterflyPhoto}
-                alt="Sound standing smiling in front of a colourful butterfly-wing mural"
-                loading="lazy"
-              />
-            </Polaroid>
-            <Polaroid caption="good chats, better snacks" tiltClass="tilt-l" className="hero-polaroid-secondary">
-              <img
-                className="hero-photo hero-photo-cafe"
-                src={cafePhoto}
-                alt="Friends sitting around a cafe table outdoors, smiling at the camera, one holding a red rose"
-                loading="lazy"
-              />
-            </Polaroid>
-          </div>
+          <Polaroid caption="wings out, always ♡" tiltClass="tilt-r" className="hero-polaroid-butterfly-only">
+            <img
+              className="hero-photo hero-photo-butterfly"
+              src={butterflyPhoto}
+              alt="Sound standing smiling in front of a colourful butterfly-wing mural"
+              loading="lazy"
+            />
+          </Polaroid>
           <p aria-hidden="true" className="hero-photo-note">
             (go on, open slowly)
           </p>
