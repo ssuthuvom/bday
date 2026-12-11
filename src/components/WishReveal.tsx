@@ -144,10 +144,10 @@ export default function WishReveal({
         <div className="wish-locked">
           <p className="kicker">One last thing — sealed</p>
           <h2 id="wish-locked-heading" className="wish-locked-title">
-            A sunrise cake is still waiting
+            P.S. We saved you something.
           </h2>
           <p className="wish-locked-copy">
-            Open all eight letters — in any order — and this card unlocks itself, cake and all.{" "}
+            Open all eight letters — in any order — and this card unlocks itself.{" "}
             <strong>
               {readCount} of {total} letters opened
             </strong>{" "}
